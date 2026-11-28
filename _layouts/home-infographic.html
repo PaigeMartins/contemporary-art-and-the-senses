@@ -8,21 +8,25 @@ layout: page
 
     {% include index/description.html %}
     {% include index/carousel.html title="Sample Items" height="300" %}
-  
+
   </div>
-  <div class="col-md-4">  
+
+  <div class="col-md-4">
 
     <h2 class="h5 text-center">Explore by Subject</h2>
-{% include feature/cloud.html fields="subject" min=1 button="outline-primary" %}
+
+    {% include feature/cloud.html fields="subject" min=1 button="outline-primary" %}
+
     {% include index/featured-terms.html field="location" title="Locations" btn-color="outline-secondary" %}
 
     {% include index/objects.html %}
 
   </div>
+
   <div class="col-md-12">
 
     {% include index/data-download.html %}
 
   </div>
-  
+
 </div>
