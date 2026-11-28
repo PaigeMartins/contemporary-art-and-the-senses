@@ -62,6 +62,10 @@
         }
         cloud.innerHTML = items;
     }
+   if (terms.length > 0) {
     makeGrid(terms);
+} else {
+    cloud.innerHTML = '<p class="text-muted">No subject terms available.</p>';
+}
 
 </script>
