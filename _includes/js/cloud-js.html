@@ -35,8 +35,8 @@
     /* calculate max size */
     var counts = terms.map(function(obj){ return obj[1]; });
     var countMax = counts.length ? Math.max.apply(null, counts) : 0;
-    var cloud = document.getElementById("{{ cloud_id }}");
-    items += '<a class="btn btn-{{ page.button | default: "outline-primary" }} m-2 tagcloud' + size + '" href="{{ "/browse.html" | relative_url }}#' + encodeURIComponent(array[i][0]) + '" >' + array[i][0] + '</a>';
+    var cloud = document.getElementById("{{ cloud_id }}");    
+    {% if include.shuffle == true %}
     /* Fisher-Yates shuffle https://bost.ocks.org/mike/shuffle/ */
     function shuffle(array) {
         var m = array.length, t, i;
@@ -58,7 +58,7 @@
         {% if include.shuffle == true %}shuffle(array);{% endif %}
         for (i = 0; i < array.length; i++) {
             size = mapSize(array[i][1]);
-            items += '<a class="btn btn-{{ include.button | default: page.button | default: "outline-primary" }} m-1 tagcloud' + size + '" href="{{ "/browse.html" | relative_url }}#' + encodeURIComponent(array[i][0]) + '" >' + array[i][0] + '</a>';
+            items += '<a class="btn btn-{{ include.button | default: page.button | default: "outline-primary" }} m-2 tagcloud' + size + '" href="{{ "/browse.html" | relative_url }}#' + encodeURIComponent(array[i][0]) + '" >' + array[i][0] + '</a>';
         }
         cloud.innerHTML = items;
     }
