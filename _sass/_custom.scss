@@ -2,3 +2,23 @@
 body {
     background-color: #FFF8DC !important;
 }
+
+/* Match content areas to the site background */
+body,
+main,
+.container,
+.container-fluid,
+.row {
+    background-color: #FFF8DC;
+}
+
+/* Make artwork cards slightly lighter */
+.card {
+    background-color: #FFFEF8;
+    border-color: #E8DFC5;
+}
+
+/* Keep navigation clean and readable */
+.navbar {
+    background-color: #FFF8DC;
+}
