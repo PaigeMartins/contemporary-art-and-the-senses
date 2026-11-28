@@ -57,7 +57,7 @@
         var items = "";
         {% if include.shuffle == true %}shuffle(array);{% endif %}
         for (i = 0; i < array.length; i++) {
-            size = mapSize(array[i][1]);
+            size = Math.max(1, Math.round(mapSize(array[i][1]) * 0.75));
             items += '<a class="btn btn-{{ include.button | default: page.button | default: "outline-primary" }} m-2 tagcloud' + size + '" href="{{ "/browse.html" | relative_url }}#' + encodeURIComponent(array[i][0]) + '" >' + array[i][0] + '</a>';
         }
         cloud.innerHTML = items;
