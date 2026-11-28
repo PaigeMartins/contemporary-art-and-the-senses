@@ -25,3 +25,32 @@ main,
 .navbar {
     background-color: #FFF8DC !important;
 }
+/* Ensure text is readable throughout the website */
+body,
+main,
+.container,
+.container-fluid,
+.row,
+.content,
+#content {
+    color: #333333 !important;
+}
+
+/* Footer text */
+footer,
+footer p,
+footer a,
+footer span {
+    color: #333333 !important;
+}
+
+/* Keep links readable */
+a {
+    color: #765C24;
+}
+
+/* Preserve readable navigation text */
+.navbar,
+.navbar a {
+    color: #333333 !important;
+}
