@@ -84,3 +84,23 @@ footer a {
 footer a:hover {
     color: #333333 !important;
 }
+/* Make footer search terms readable before hovering */
+footer a,
+footer a:link,
+footer a:visited {
+    color: #765C24 !important;
+    text-decoration: none;
+}
+
+/* Search terms when hovering */
+footer a:hover,
+footer a:focus {
+    color: #333333 !important;
+    text-decoration: underline;
+}
+
+/* Override Bootstrap light-text utilities in footer */
+footer .text-white,
+footer .text-light {
+    color: #765C24 !important;
+}
