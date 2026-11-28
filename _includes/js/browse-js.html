@@ -115,77 +115,76 @@ function makeCard(obj) {
     return card;
 }
 
+
 /* filter items function */
 function filterItems(arr,q) {
-    // show loading icon
+
     loadingIcon.classList.remove("d-none");
-    // dont filter if no q 
-    if (q=="") { 
-        var filteredItems = arr; 
+
+    var filteredItems = [];
+
+    if (q == "") {
+        filteredItems = arr;
     } else {
-        q = q.trim().toUpperCase(); 
-        // js indexOf filter
-        var filteredItems = [];
-        for (var i = 0, len = arr.length; i < len; i++) {
+        q = q.trim().toUpperCase();
+
+        for (var i = 0; i < arr.length; i++) {
             var val = "";
-            for (var k in arr[i]) { 
-                if (k != "img") { val += arr[i][k] + " "; }
+
+            for (var k in arr[i]) {
+                val += arr[i][k] + " ";
             }
-            if(val.toUpperCase().indexOf(q) != -1){
+
+            if (val.toUpperCase().indexOf(q) != -1) {
                 filteredItems.push(arr[i]);
             }
         }
     }
-    // add number 
-    document.querySelector("#numberOf").innerHTML = filteredItems.length + " of " + items.length + " items";
-    
-    // add stuff, make cards first in giant var, then add all at once to speed things up
-    var cards = "";
-    for (var i = 0, len = filteredItems.length; i < len; i++) {
-        cards += makeCard(filteredItems[i]);
-    }
-    
-/* Group artwork by artist */
-var artistGroups = {};
 
-filteredItems.forEach(function(item) {
-    var artist = (item.creator || "Unknown artist").trim();
+    document.querySelector("#numberOf").innerHTML =
+        filteredItems.length + " of " + items.length + " items";
 
-    if (!artistGroups[artist]) {
-        artistGroups[artist] = [];
-    }
+    /* Group artwork by artist */
+    var artistGroups = {};
 
-    artistGroups[artist].push(item);
-});
+    filteredItems.forEach(function(item) {
+        var artist = (item.creator || "Unknown artist").trim();
 
-/* Sort artist names alphabetically */
-var artists = Object.keys(artistGroups).sort(function(a, b) {
-    return a.localeCompare(b);
-});
+        if (!artistGroups[artist]) {
+            artistGroups[artist] = [];
+        }
 
-/* Create artist sections */
-var cards = "";
-
-artists.forEach(function(artist) {
-
-    cards += '<div class="col-12 mb-4">';
-    cards += '<h2 class="h3 border-bottom pb-2 mb-3">' + artist + '</h2>';
-    cards += '<div class="row">';
-
-    artistGroups[artist].forEach(function(item) {
-        cards += makeCard(item);
+        artistGroups[artist].push(item);
     });
 
-    cards += '</div></div>';
+    /* Sort artist names alphabetically */
+    var artists = Object.keys(artistGroups).sort(function(a,b) {
+        return a.localeCompare(b);
+    });
 
-});
+    /* Create artist sections */
+    var cards = "";
 
-browseItemsDiv.innerHTML = cards;
+    artists.forEach(function(artist) {
 
-    // finish
+        cards += '<div class="col-12 mb-4">';
+        cards += '<h2 class="h3 border-bottom pb-2 mb-3">' + artist + '</h2>';
+        cards += '<div class="row">';
+
+        artistGroups[artist].forEach(function(item) {
+            cards += makeCard(item);
+        });
+
+        cards += '</div></div>';
+
+    });
+
+    browseItemsDiv.innerHTML = cards;
+
     if (q != "") {
         filterTextBox.focus();
     }
+
     loadingIcon.classList.add("d-none");
 };
 
