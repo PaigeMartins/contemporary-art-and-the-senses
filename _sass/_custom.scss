@@ -1,24 +1,27 @@
 /* Whole website background */
+html,
 body {
     background-color: #FFF8DC !important;
+    min-height: 100%;
 }
 
-/* Match content areas to the site background */
-body,
+/* Main content areas */
 main,
 .container,
 .container-fluid,
-.row {
-    background-color: #FFF8DC;
+.row,
+.content,
+#content {
+    background-color: #FFF8DC !important;
 }
 
-/* Make artwork cards slightly lighter */
+/* Artwork cards */
 .card {
-    background-color: #FFFEF8;
-    border-color: #E8DFC5;
+    background-color: #FFFEF8 !important;
+    border-color: #E8DFC5 !important;
 }
 
-/* Keep navigation clean and readable */
+/* Navigation */
 .navbar {
-    background-color: #FFF8DC;
+    background-color: #FFF8DC !important;
 }
