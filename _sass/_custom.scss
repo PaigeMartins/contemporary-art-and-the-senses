@@ -1,95 +1,92 @@
-/* Whole website background */
+
+/* =====================================
+   SITE BACKGROUND
+   ===================================== */
+
 html,
 body {
     background-color: #FFF8DC !important;
     min-height: 100%;
 }
 
-/* Main content areas */
-main,
-.container,
-.container-fluid,
-.row,
-.content,
-#content {
-    background-color: #FFF8DC !important;
+/* Main text */
+body {
+    color: #333333;
 }
 
-/* Artwork cards */
+/* =====================================
+   ARTWORK CARDS
+   ===================================== */
+
 .card {
     background-color: #FFFEF8 !important;
     border-color: #E8DFC5 !important;
 }
 
-/* Navigation */
+/* =====================================
+   NAVIGATION
+   ===================================== */
+
 .navbar {
     background-color: #FFF8DC !important;
 }
-/* Ensure text is readable throughout the website */
-body,
-main,
-.container,
-.container-fluid,
-.row,
-.content,
-#content {
+
+.navbar a,
+.navbar .nav-link {
+    color: #333333 !important;
+}
+
+.navbar a:hover,
+.navbar .nav-link:hover {
+    color: #765C24 !important;
+}
+
+/* =====================================
+   FOOTER
+   ===================================== */
+
+footer,
+.footer,
+#footer {
+    background-color: #FFF8DC !important;
     color: #333333 !important;
 }
 
 /* Footer text */
-footer,
 footer p,
-footer a,
-footer span {
-    color: #333333 !important;
-}
-
-/* Keep links readable */
-a {
-    color: #765C24;
-}
-
-/* Preserve readable navigation text */
-.navbar,
-.navbar a {
-    color: #333333 !important;
-}
-/* Fix footer text visibility */
-footer,
-footer p,
-footer div,
 footer span,
+footer div,
 footer li,
-footer h1,
-footer h2,
-footer h3,
-footer h4,
-footer h5,
-footer a,
 footer small,
-footer strong {
+.footer p,
+.footer span,
+.footer div,
+.footer li,
+.footer small,
+#footer p,
+#footer span,
+#footer div,
+#footer li,
+#footer small {
     color: #333333 !important;
 }
 
-/* Footer background */
-footer {
-    background-color: #FFF8DC !important;
-}
-
-/* Footer links */
-footer a {
-    color: #765C24 !important;
-}
-
-footer a:hover {
-    color: #333333 !important;
-}/* Footer search links only */
+/* Footer search terms and links */
+footer a,
+footer a:link,
+footer a:visited,
+.footer a,
+.footer a:link,
+.footer a:visited,
 #footer a,
 #footer a:link,
 #footer a:visited {
     color: #765C24 !important;
 }
 
+footer a:hover,
+.footer a:hover,
 #footer a:hover {
     color: #333333 !important;
+    text-decoration: underline;
 }
