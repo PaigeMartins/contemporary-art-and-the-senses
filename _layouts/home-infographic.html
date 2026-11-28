@@ -12,7 +12,8 @@ layout: page
   </div>
   <div class="col-md-4">  
 
-    {% include index/featured-terms.html field="subject" title="Top Subjects" btn-color="primary" %}
+    <h2 class="h5">Explore by Subject</h2>
+{% raw %}{% include feature/cloud.html fields="subject" min=1 button="outline-primary" %}{% endraw %}
 
     {% include index/featured-terms.html field="location" title="Locations" btn-color="outline-secondary" %}
 
