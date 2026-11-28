@@ -54,3 +54,33 @@ a {
 .navbar a {
     color: #333333 !important;
 }
+/* Fix footer text visibility */
+footer,
+footer p,
+footer div,
+footer span,
+footer li,
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer h5,
+footer a,
+footer small,
+footer strong {
+    color: #333333 !important;
+}
+
+/* Footer background */
+footer {
+    background-color: #FFF8DC !important;
+}
+
+/* Footer links */
+footer a {
+    color: #765C24 !important;
+}
+
+footer a:hover {
+    color: #333333 !important;
+}
