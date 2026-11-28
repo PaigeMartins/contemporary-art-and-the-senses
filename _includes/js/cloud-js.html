@@ -34,7 +34,7 @@
     terms = terms.filter(function(a) { return stopWords.indexOf(a[0]) < 0;});{% endif %}
     /* calculate max size */
     var counts = terms.map(function(obj){ return obj[1]; });
-    var countMax = counts.reduce(function(a, b) { return Math.max(a, b); });
+    var countMax = counts.length ? Math.max.apply(null, counts) : 0;
     var cloud = document.getElementById("{{ cloud_id }}");
     {% if include.shuffle == true %}
     /* Fisher-Yates shuffle https://bost.ocks.org/mike/shuffle/ */
