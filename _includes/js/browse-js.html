@@ -24,17 +24,11 @@ var items = [
         {% if i.youtubeid %}
         "youtube": {{ i.youtubeid | jsonify }},
         {% endif %}
-        {% if i.filename contains '/' %}
-        "filename": {{ i.filename | jsonify }}
-        {% else %}
-        "filename": {{ '/objects/' | relative_url | append: i.filename | jsonify }}
-        {% endif %},
+        "filename": {% if i.filename contains '/' %}{{ i.filename | relative_url | jsonify }}{% else %}{{ '/objects/' | append: i.filename | relative_url | jsonify }}{% endif %},
         "link": "{% if i.parentid %}{{ i.parentid }}#{{ i.objectid }}{% else %}{{ i.objectid }}{% endif %}",
         "id": {{ i.objectid | jsonify }}
     }{% unless forloop.last %},{% endunless %}
     {% endfor %}
-];
-
 ];
 
 /* function to create cards for each item */ 
